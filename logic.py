@@ -60,3 +60,8 @@ def create_student_record(student_id, name , score1, score2, score3,existing_stu
         }
         return student_record,None
 
+def find_student_by_id(students,target_id):
+    for student in students:
+        if student["id"].lower() == target_id.lower():
+            return student
+    return None
