@@ -65,3 +65,55 @@ def find_student_by_id(students,target_id):
         if student["id"].lower() == target_id.lower():
             return student
     return None
+
+def get_class_summary(students):
+    total_students = len(students)
+    if total_students == 0:
+        return {
+            "count": 0,
+            "class_average": 0,
+            "highest": 0,
+            "lowest": 0,
+            "pass_count":0,
+            "fail_count":0,
+            "top_student":None,
+            "support_list":[]
+        }
+
+    average_sum = 0
+    for student in students:
+        average_sum += student["average"]
+    class_average = round(average_sum / total_students, 2)
+    
+    highest = students[0]["average"]
+    lowest = students[0]["average"]
+    for student in students:
+        if student["average"] > highest:
+            highest = student["average"]
+        if student["average"] < lowest:
+            lowest = student["average"]
+
+    pass_count = 0
+    fail_count = 0
+    for student in students:
+        if student["status"] == "Pass":
+            pass_count += 1
+        else:
+            fail_count += 1
+    top_student = students[0]
+    support_list = []
+    for student in students:
+        if student["average"] == highest:
+            top_student = student
+        if student["status"] == "Fail":
+            support_list.append(student)
+    return {
+        "count": total_students,
+        "class_average": class_average,
+        "highest": highest,
+        "lowest": lowest,
+        "pass_count": pass_count,
+        "fail_count": fail_count,
+        "top_student": top_student,
+        "support_list": support_list
+    }
