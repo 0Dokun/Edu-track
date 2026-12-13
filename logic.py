@@ -40,6 +40,8 @@ def validate_student_input(student_id,name,scores,existing_students):
     return None  # No validation errors
 
 def create_student_record(student_id, name , score1, score2, score3,existing_students):
+    student_id = student_id.strip()
+    name = name.strip()
     validation_error = validate_student_input(student_id, name, [score1, score2, score3], existing_students)
     if validation_error:
         return None, validation_error
